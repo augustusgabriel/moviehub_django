@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+HomePage
+{% endblock %}
+
+{% block content %}
+<style>
+  header.showcase {
+    background-image: url("{% static 'images/tv_shows_bg.jpeg' %}");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  header.showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+  }
+</style>
+
+<header class="min-h-screen showcase border-gray-600 border-b-8 flex justify-center items-center bg-no-repeat">
+    <div class="z-10 h-full py-32 md:py-0 text-gray-100 text-center flex items-center flex-col">
+        <h1 class="font-semibold text-4xl md:text-5xl w-10/12 md:w-3/4 text-center">
+            Movies and series all in one place
+        </h1>
+
+        <h3 class="text-xl md:text-xl py-5">
+            Watch anywhere. Cancel anytime.
+        </h3>
+
+        <h4 class="text-sm md:text-lg pb-3">
+            Ready to get started? Enter your email below to sign in.
+        </h4>
+
+        <div class="w-full flex justify-center">
+            <div class="flex justify-center items-center w-11/12 md:w-10/12">
+                <form method="post" class="w-6/12 justify-center">
+                    <div class="flex flex-grow items-skretch">
+                        <input class="bg-white text-black">
+                        <button class="bg-red-600 font-medium md:font-normal inline-flex justify-center items-center py-2 px-3 rounded-br-sm">
+                            <span>
+                                Sign in
+                            </span>
+                            <ion-icon name="chevron-forward-outline" class="text-2xl align-middle"></ion-icon>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="flex flex-col md:flex-row items-center border-gray-900 border-b-8" style="min-height: 70vh;">
+    <div class="md:w-1/2 flex flex-col justify-center text-center md:text-left p-5 md:p-10">
+        <h2 class="md:text-5xl text-4xl font-semibold mb-4">
+            Enjoy on your TV.
+        </h2>
+
+        <h5 class="md:text-xl text-lg">
+            Watch on your Smart TVs, Playstation, Xbox, Chromecast and more.
+        </h5>
+    </div>
+
+    <div class="md:w-1/2 flex justify-center items-center">
+        <img class="w-8/12" src="{% static 'images/tv.png' %}" alt="Enjoy on your TV.">
+    </div>
+</section>
+
+<section class="flex flex-col md:flex-row items-center border-gray-900 border-b-8" style="min-height: 70vh;">
+    <div class="md:w-1/2 flex justify-center items-center">
+        <img class="w-8/12" src="{% static 'images/tv_show_mobile.png' %}" alt="TV show wallpaper on a mobile phone">
+    </div>
+
+    <div class="md:w-1/2 flex flex-col justify-center text-center md:text-left p-5 md:p-10">
+        <h2 class="md:text-5xl text-4xl font-semibold mb-4">
+            Download your favorite shows to watch offline.
+        </h2>
+
+        <h5 class="md:text-xl text-lg">
+            Save your favorites easily and always have something to watch.
+        </h5>
+    </div>
+</section>
+
+<section class="flex flex-col md:flex-row items-center border-gray-900 border-b-8" style="min-height: 70vh;">
+    <div class="md:w-1/2 flex flex-col justify-center text-center md:text-left p-5 md:p-10">
+        <h2 class="md:text-5xl text-4xl font-semibold mb-4">
+            Create profiles for kids.
+        </h2>
+
+        <h5 class="md:text-xl text-lg">
+            Send kids on adventures with their favorite characters in a space made just for them.
+        </h5>
+    </div>
+
+    <div class="md:w-1/2 flex justify-center items-center">
+        <img class="w-8/12" src="{% static 'images/kids_show.png' %}" alt="Create profiles for kids.">
+    </div>
+</section>
+
+<footer class="px-5 py-10">
+    <ul class="flex justify-between items-center">
+        <li>© 2025</li>
+        <li>Developed in Django</li>
+        <li>AugustusGabriel</li>
+    </ul>
+</footer>
+{% endblock %}
