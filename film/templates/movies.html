@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Movies - MovieHub
+{% endblock %}
+
+{% block content %}
+
+<style>
+  section.showcase {
+    background-image: url("{% static 'images/tv_shows_bg.jpeg' %}");
+    min-height: 100vh;
+    width: 100%;
+  }
+</style>
+
+<main class="bg-primary-black min-h-screen w-full">
+    <section class="h-screen relative showcase bg-no-repeat pb-8 pl-6 flex items-end bg-cover">
+        <div>
+            <h2 class="text-6xl font-semibold text-white my-4">
+                {{ object.title }}
+            </h2>
+
+            <p class="w-11/12 md:w-5/12 font-medium text-white my-4">
+                {{ object.description|slice:":50" }}...
+            </p>
+
+            <div class="flex my-4">
+                <a href="{{ object.episodes.first.video }}">
+                    <button class="flex items-center bg-white py-2 px-5 rounded-md"
+                            style="color: black;">
+                        <ion-icon name="play" class="text-2xl"></ion-icon>
+                        <span class="ml-3 font-medium">
+                            Play
+                        </span>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-primary-black flex justify-center py-10">
+        <div class="p-8 w-10/12 relative">
+            <h2 class="text-gray-200 text-3xl font-medium">
+                Recently Added
+            </h2>
+
+            <div class="wrapper">
+                <section id="section1" class="flex flex-nowrap items-center justify-center space-x-8">
+                    <a href="#section2" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in recently_added_films %}
+                    {% if forloop.counter < 5 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#section2" class="arrow__btn text-6xl">></a>
+                </section>
+
+                {% if recently_added_films|length > 4 %}
+                <section id="section2" class=" items-center justify-center">
+                    <a href="#section1" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in recently_added_films %}
+                    {% if forloop.counter > 4 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#section1" class="arrow__btn text-6xl">></a>
+                </section>
+                {% endif %}
+            </div>
+    </section>
+
+    <section class="bg-primary-black flex justify-center py-10">
+        <div class="p-8 w-10/12 relative">
+            <h2 class="text-gray-200 text-3xl font-medium">
+                Trending
+            </h2>
+
+            <div class="wrapper">
+                <section id="trending_section1" class="flex flex-nowrap items-center justify-center space-x-8">
+                    <a href="#trending_section2" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in trending_films %}
+                    {% if forloop.counter < 5 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#trending_section2" class="arrow__btn text-6xl">></a>
+                </section>
+
+                {% if trending_films|length > 4 %}
+                <section id="trending_section2" class="flex flex-nowrap items-center justify-center space-x-8">
+                    <a href="#trending_section1" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in trending_films %}
+                    {% if forloop.counter > 4 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#trending_section1" class="arrow__btn text-6xl">></a>
+                </section>
+                {% endif %}
+            </div>
+    </section>
+</main>
+
+{% endblock %}

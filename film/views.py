@@ -15,6 +15,14 @@ class Detail_movie(DetailView):
     template_name = 'detail_movie.html'
     model = Film
 
+    def get(self, request, *args, **kwargs):
+        film = self.get_object()
+
+        film.views += 1
+        film.save()
+        
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super(Detail_movie, self).get_context_data(**kwargs)
 
