@@ -1,6 +1,10 @@
 from django.urls import path
-from .views import homepage
+from .views import Homepage, Movies_page, Detail_movie
+
+app_name = 'film'
 
 urlpatterns = [
-    path('', homepage),
+    path('', Homepage.as_view(), name='homepage'),
+    path('movies/', Movies_page.as_view(), name='movies_page'),
+    path('movies/<int:pk>', Detail_movie.as_view(), name='detail_movie'),
 ]
