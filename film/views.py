@@ -14,3 +14,12 @@ class Movies_page(ListView):
 class Detail_movie(DetailView):
     template_name = 'detail_movie.html'
     model = Film
+
+    def get_context_data(self, **kwargs):
+        context = super(Detail_movie, self).get_context_data(**kwargs)
+
+        related_films = Film.objects.filter(genre=self.get_object().genre)[0:5]
+
+        context['related_films'] = related_films
+
+        return context
