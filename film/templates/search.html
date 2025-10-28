@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Movies Search 
+{% endblock %}
+
+{% block content %}
+    <main class="bg-primary-black min-h-screen w-full">
+        <section class="bg-primary-black min-h-screen flex justify-center py-10">
+            <div class="p-8 w-10/12 relative">
+                <h2 class="text-gray-200 text-2xl font-medium">
+                    Search Results
+                </h2>
+
+                <div class="flex flex-wrap items-center min-w-full movie-lis">
+                    {% for film in object_list %}
+                    <div class="m-4 bg-blue-500 overflow-hidden flex-shrink-0 rounded-md cursor-pointer h-64 w-96">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img class="object-cover w-full h-full"
+                                src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}">
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

@@ -28,8 +28,22 @@ class Detail_movie(DetailView):
 
         film = self.get_object()
 
-        related_films = Film.objects.filter(genre=film.genre).exclude(pk=film.pk).order_by('?')[:5]
+        related_films = self.model.objects.filter(genre=film.genre).exclude(pk=film.pk).order_by('?')[:5]
 
         context['related_films'] = related_films
 
         return context
+
+class Search_movie(ListView):
+    template_name = 'search.html'
+
+    model = Film
+
+    def get_queryset(self):
+        query = self.request.GET.get('query')
+
+        if (query):
+            object_list = self.model.objects.filter(title__icontains=query)
+            return object_list 
+        else:
+            return None
