@@ -64,7 +64,8 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'film.contexts.recently_added_films',
-                'film.contexts.trending_films'
+                'film.contexts.trending_films',
+                'film.contexts.featured_film',
             ],
         },
     },

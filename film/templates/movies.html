@@ -9,7 +9,7 @@ Movies - MovieHub
 
 <style>
   section.showcase {
-    background-image: url("{% static 'images/tv_shows_bg.jpeg' %}");
+    background-image: url("{{ featured_film.thumb.url }}");
     min-height: 100vh;
     width: 100%;
   }
@@ -19,16 +19,16 @@ Movies - MovieHub
     <section class="h-screen relative showcase bg-no-repeat pb-8 pl-6 flex items-end bg-cover">
         <div>
             <h2 class="text-6xl font-semibold text-white my-4">
-                {{ object.title }}
+                {{ featured_film.title }}
             </h2>
 
             <p class="w-11/12 md:w-5/12 font-medium text-white my-4">
-                {{ object.description|slice:":50" }}...
+                {{ featured_film.description|slice:":50" }}...
             </p>
 
             <div class="flex my-4">
-                <a href="{{ object.episodes.first.video }}">
-                    <button class="flex items-center bg-white py-2 px-5 rounded-md"
+                <a href="{% url 'film:detail_movie' featured_film.pk %}">
+                    <button class="flex items-center bg-white py-2 px-5 rounded-md cursor-pointer"
                             style="color: black;">
                         <ion-icon name="play" class="text-2xl"></ion-icon>
                         <span class="ml-3 font-medium">

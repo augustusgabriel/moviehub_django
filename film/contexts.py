@@ -10,3 +10,8 @@ def trending_films(request):
     trending = Film.objects.only('title', 'thumb', 'views').order_by('-views')[0:8]
 
     return {"trending_films": trending}
+
+def featured_film(request):
+    featured = Film.objects.only('title', 'thumb', 'created_at').order_by("-created_at")[0]
+
+    return {"featured_film": featured}

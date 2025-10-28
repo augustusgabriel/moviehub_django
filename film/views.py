@@ -26,7 +26,9 @@ class Detail_movie(DetailView):
     def get_context_data(self, **kwargs):
         context = super(Detail_movie, self).get_context_data(**kwargs)
 
-        related_films = Film.objects.filter(genre=self.get_object().genre)[0:5]
+        film = self.get_object()
+
+        related_films = Film.objects.filter(genre=film.genre).exclude(pk=film.pk).order_by('?')[:5]
 
         context['related_films'] = related_films
 
