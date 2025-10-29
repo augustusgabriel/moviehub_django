@@ -129,6 +129,51 @@ Movies - MovieHub
                 {% endif %}
             </div>
     </section>
+
+    <section class="bg-primary-black flex justify-center py-10">
+        <div class="p-8 w-10/12 relative">
+            <h2 class="text-gray-200 text-3xl font-medium">
+                History
+            </h2>
+
+            <div class="wrapper">
+                <section id="history_section1" class="flex flex-nowrap items-center justify-center space-x-8">
+                    <a href="#history_section2" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in request.user.history.all %}
+                    {% if forloop.counter < 5 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#history_section2" class="arrow__btn text-6xl">></a>
+                </section>
+
+                {% if request.user.history.all|length > 4 %}
+                <section id="history_section2" class="flex flex-nowrap items-center justify-center space-x-8">
+                    <a href="#history_section1" class="arrow__btn text-6xl page"><</a>
+
+                    {% for film in request.user.history.all %}
+                    {% if forloop.counter > 4 %}
+                    <div class="item h-64 w-1/4 m-4">
+                        <a href="{% url 'film:detail_movie' film.pk %}">
+                            <img src="{{ film.thumb.url }}" alt="Thumbnail of {{ film.title }}" 
+                                class="rounded-md w-full h-full object-cover">
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <a href="#history_section1" class="arrow__btn text-6xl">></a>
+                </section>
+                {% endif %}
+            </div>
+    </section>
 </main>
 
 {% endblock %}

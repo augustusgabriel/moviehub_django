@@ -20,6 +20,9 @@ class Detail_movie(DetailView):
 
         film.views += 1
         film.save()
+
+        user = request.user
+        user.history.add(film)
         
         return super().get(request, *args, **kwargs)
 
