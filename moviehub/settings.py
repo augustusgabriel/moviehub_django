@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'film',
+    'auth_user',
 ]
 
 MIDDLEWARE = [
@@ -91,6 +92,8 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
+
+AUTH_USER_MODEL = "auth_user.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {

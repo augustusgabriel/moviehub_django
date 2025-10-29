@@ -12,6 +12,6 @@ def trending_films(request):
     return {"trending_films": trending}
 
 def featured_film(request):
-    featured = Film.objects.only('title', 'thumb', 'created_at').order_by("-created_at")[0]
+    featured = Film.objects.only('title', 'thumb', 'created_at').order_by("-created_at").first()
 
     return {"featured_film": featured}
