@@ -8,6 +8,7 @@
     </div>
 
     <div class="w-6/12 flex flex-nowrap justify-end">
+        {% if user.is_authenticated %}
         <div class="mr-2">
             <form method="get" action="{% url 'film:search_movie' %}">
                 <input type="text" name="query" value="{{ request.GET.query }}"
@@ -16,19 +17,32 @@
                 <input type="submit" value="">
             </form>
         </div>
+        {% endif %}
 
         <div class="mr-2">
-            <a href="">
-                <button class="bg-red-600 rounded-md text-white py-1 px-3">Login</button>
+            {% if user.is_authenticated %}
+            <form action="{% url 'film:logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-600 rounded-md text-white py-1 px-3">
+                    Logout
+                </button>
+            </form>
+
+            {% else %}
+            <a href="{% url 'film:login' %}">
+                <button class="bg-red-600 rounded-md text-white py-1 px-3">
+                    Login
+                </button>
             </a>
-            
+            {% endif %}
         </div>
 
+        {% if user.is_authenticated %}
         <div class="mr-2">
-            <a href="">
-                <button class="bg-red-600 rounded-md text-white py-1 px-3">Edit Profile</button>
+            <a href="{% url 'film:edit_profile' %}">
+                <button class="bg-red-600 rounded-md text-white py-1 px-2">Edit Profile</button>
             </a>
-            
         </div>
+        {% endif %}
     </div>
 </nav>

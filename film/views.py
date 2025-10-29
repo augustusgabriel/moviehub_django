@@ -1,17 +1,24 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.generic import TemplateView, ListView, DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Film
 
 # Create your views here.
 class Homepage(TemplateView):
     template_name = 'homepage.html'
 
+    def get(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect('film:movies_page')
+        else:
+            return super().get(request, *args, **kwargs)
 
-class Movies_page(ListView):
+
+class Movies_page(LoginRequiredMixin, ListView):
     template_name = 'movies.html'
     model = Film
 
-class Detail_movie(DetailView):
+class Detail_movie(LoginRequiredMixin, DetailView):
     template_name = 'detail_movie.html'
     model = Film
 
@@ -37,7 +44,7 @@ class Detail_movie(DetailView):
 
         return context
 
-class Search_movie(ListView):
+class Search_movie(LoginRequiredMixin, ListView):
     template_name = 'search.html'
 
     model = Film
@@ -50,3 +57,10 @@ class Search_movie(ListView):
             return object_list 
         else:
             return None
+
+class Register(TemplateView):
+    template_name = ''
+
+
+class Profile_page(TemplateView):
+    template_name = ''
