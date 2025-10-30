@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect
-from django.views.generic import TemplateView, ListView, DetailView
+from django.urls import reverse
+from django.views.generic import TemplateView, ListView, DetailView, FormView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Film
+from auth_user.forms import RegisterForm
 
 # Create your views here.
 class Homepage(TemplateView):
@@ -58,8 +60,17 @@ class Search_movie(LoginRequiredMixin, ListView):
         else:
             return None
 
-class Register(TemplateView):
-    template_name = ''
+class Register(FormView):
+    template_name = 'register.html'
+    form_class = RegisterForm
+
+    def form_valid(self, form):
+        form.save()
+        
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse('film:login')
 
 
 class Profile_page(TemplateView):
