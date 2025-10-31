@@ -39,7 +39,7 @@
 
         {% if user.is_authenticated %}
         <div class="mr-2">
-            <a href="{% url 'film:edit_profile' %}">
+            <a href="{% url 'film:edit_profile' user.pk %}">
                 <button class="bg-red-600 rounded-md text-white py-1 px-2">Edit Profile</button>
             </a>
         </div>

@@ -1,8 +1,40 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %}
-Login - MovieHub
+MovieHub
 {% endblock %}
 
 {% block content %}
+<header class="min-h-screen tv-show-bg border-gray-600 border-b-8 flex justify-center items-center bg-no-repeat">
+    <div class="z-10 h-full py-32 md:py-0 text-gray-100 text-center flex items-center flex-col">
+        <h2 class="text-2xl">Editing User: {{ user.username }}</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Update your profile by editing the fields below</legend>
+                {{ form|crispy }}
+            </fieldset>
+            <button class="bg-red-600 py-1 my-2 px-3 w-full text-white md:text-lg rounded-md"
+                    type="submit">
+                Edit Profile
+            </button>
+        </form>
+
+        <small> 
+            <a href="{% url 'film:change_password' %}">
+                Want to change your password?
+            </a>
+        </small>
+    </div>
+</header>
+
+<footer class="px-5 py-10">
+    <ul class="flex justify-between items-center">
+        <li>© 2025</li>
+        <li>Developed in Django</li>
+        <li>AugustusGabriel</li>
+    </ul>
+</footer>
 {% endblock %}
