@@ -3,17 +3,29 @@ from django.urls import reverse
 from django.views.generic import TemplateView, ListView, DetailView, FormView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Film
-from auth_user.forms import RegisterForm
+from auth_user.models import User
+from auth_user.forms import RegisterForm, HomePageForm
 
 # Create your views here.
-class Homepage(TemplateView):
+class Homepage(FormView):
     template_name = 'homepage.html'
+    form_class = HomePageForm
 
     def get(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             return redirect('film:movies_page')
         else:
             return super().get(request, *args, **kwargs)
+    
+    def get_success_url(self):
+        email = self.request.POST.get('email')
+        
+        user = User.objects.filter(email=email)
+
+        if user:
+            return reverse('film:login')
+        else:
+            return reverse('film:register')
 
 
 class Movies_page(LoginRequiredMixin, ListView):
