@@ -1,6 +1,7 @@
 from django.urls import path
 from django.contrib.auth import views as auth_view
-from .views import Homepage, Movies_page, Detail_movie, Search_movie, Register, Profile_page
+from .views import Homepage, Movies_page, Detail_movie, Search_movie
+from auth_user.views import Register, Profile_page
 
 app_name = 'film'
 

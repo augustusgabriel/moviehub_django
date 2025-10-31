@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from django.views.generic import TemplateView, ListView, DetailView, FormView
+from django.views.generic import ListView, DetailView, FormView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Film
 from auth_user.models import User
-from auth_user.forms import RegisterForm, HomePageForm
+from auth_user.forms import HomePageForm
 
 # Create your views here.
 class Homepage(FormView):
@@ -19,7 +19,7 @@ class Homepage(FormView):
     
     def get_success_url(self):
         email = self.request.POST.get('email')
-        
+
         user = User.objects.filter(email=email)
 
         if user:
@@ -71,19 +71,3 @@ class Search_movie(LoginRequiredMixin, ListView):
             return object_list 
         else:
             return None
-
-class Register(FormView):
-    template_name = 'register.html'
-    form_class = RegisterForm
-
-    def form_valid(self, form):
-        form.save()
-        
-        return super().form_valid(form)
-
-    def get_success_url(self):
-        return reverse('film:login')
-
-
-class Profile_page(TemplateView):
-    template_name = ''
