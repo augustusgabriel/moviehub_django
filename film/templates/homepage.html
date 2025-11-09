@@ -5,10 +5,6 @@
 HomePage - MovieHub
 {% endblock %}
 
-{% block head %}
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
-{% endblock %}
-
 {% block content %}
 <header class="min-h-screen tv-show-bg border-gray-600 border-b-8 flex justify-center items-center bg-no-repeat">
     <div class="z-10 h-full py-32 md:py-0 text-gray-100 text-center flex items-center flex-col">
@@ -26,20 +22,21 @@ HomePage - MovieHub
 
         <div class="w-full flex justify-center">
             <div class="flex justify-center items-center w-11/12 md:w-10/12">
-                <form method="post" class="w-6/12 justify-center bg-white">
-                    {% csrf_token %}
-                    <div class="flex flex-grow items-skretch">
-                        {{ form }}
-                        <button class="bg-red-600 font-medium md:font-normal inline-flex justify-center items-center py-2 px-3 rounded-br-sm cursor-pointer">
-                            <span>
-                                Sign in
-                            </span>
-                            <ion-icon name="chevron-forward-outline" class="text-2xl align-middle"></ion-icon>
-                        </button>
-                    </div>
+                <form method="post" class="w-5/12 bg-white rounded-md">
+                {% csrf_token %}
+                <div class="flex items-stretch">
+                    {{ form.email }}
+                    <button 
+                    type="submit"
+                    class="bg-red-600 text-white font-medium inline-flex justify-center items-center px-4 py-2 rounded-r-md hover:bg-red-700 transition"
+                    >
+                    <span>Sign in</span>
+                    <ion-icon name="chevron-forward-outline" class="text-2xl ml-1"></ion-icon>
+                    </button>
+                </div>
                 </form>
             </div>
-        </div>
+            </div>
     </div>
 </header>
 
